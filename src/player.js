@@ -23,9 +23,15 @@ const make = (initialPosition) => {
   };
   
   const update = (state, dt, input) => {
-    const spinFactor = Math.abs(input.steering) > 0.1 ? 0.5 : 0.99;
+    const spinFactor = Math.abs(input.steering) > 0.1 ? 0.4 : 0.99;
+    const targetSpin = 
     state.spin = lerp(state.spin, 10 * input.steering, getLerpFactor(spinFactor, dt));
     state.rotation += state.spin * dt;
+    
+    const alignedSpeed = Vec2.rotate([], state.velocity, -state.rotation)[1];
+    const alignedVelocity = Vec2.rotate([], [0, Math.max(alignedSpeed, 0)], state.rotation);
+    Vec2.lerp(state.velocity, state.velocity, alignedVelocity, getLerpFactor(0.1, dt*30));
+    
     const accel = Vec2.rotate([], [0, input.acceleration], state.rotation);
     Vec2.scaleAndAdd(state.velocity, state.velocity, accel, 10*dt);
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
