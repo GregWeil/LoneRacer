@@ -1,3 +1,4 @@
+import Vec3 from 'gl-vec3';
 import {
   makeCurve,
   makeGroup,
@@ -7,13 +8,14 @@ import {
   makeScene,
 } from 'mint-turn';
 
-const [svg, camera, updateSvg] = makeScene(1920, 1080, []);
+import makePlayer from './player';
+
+const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([0, 0]);
+
+const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg]);
 svg.setAttribute('id', 'main');
 document.body.appendChild(svg);
 
-const initialState = {
-  x: 0, y: 0, z: 0,
-  xVel
-}
+Vec3.copy(camera.position, [0, 10, 0]);
 
 console.log('beep boop!');
