@@ -1,13 +1,6 @@
 import produce from 'immer';
 import Vec3 from 'gl-vec3';
-import {
-  makeCurve,
-  makeGroup,
-  makeHull,
-  makePath,
-  makePolyline,
-  makeScene,
-} from 'mint-turn';
+import { makeScene } from 'mint-turn';
 
 import makePlayer from './player';
 import getInput from './input';
