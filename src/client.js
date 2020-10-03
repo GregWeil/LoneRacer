@@ -21,8 +21,8 @@ document.body.appendChild(svg);
 Vec3.copy(camera.position, [0, 0, 100]);
 camera.lookAt([0, 0, 0]);
 
-const state = { player: playerInitialState };
-const nextState = state;
+let state = { player: playerInitialState };
+let nextState = state;
 let lastUpdate = null;
 
 const update = (state, dt) => {

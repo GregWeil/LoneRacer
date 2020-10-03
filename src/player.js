@@ -19,7 +19,9 @@ const make = (initialPosition) => {
   };
   
   const update = (state, dt, input) => {
-    
+    const accel = Vec2.rotate([], [0, input.acceleration], state.rotation);
+    Vec2.scaleAndAdd(state.velocity, state.velocity, accel, 10*dt);
+    Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
   };
   
   const interpolate = (state, nextState, factor) => {
