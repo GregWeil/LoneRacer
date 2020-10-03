@@ -24,7 +24,6 @@ const make = (initialPosition) => {
   
   const update = (state, dt, input) => {
     const spinFactor = Math.abs(input.steering) > 0.1 ? 0.4 : 0.99;
-    const targetSpin = 
     state.spin = lerp(state.spin, 10 * input.steering, getLerpFactor(spinFactor, dt));
     state.rotation += state.spin * dt;
     
