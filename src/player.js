@@ -3,8 +3,10 @@ import Mat4 from 'gl-mat4';
 import lerp from 'lerp';
 import { makeHull, makeTransform } from 'mint-turn';
 
+const getLerpFactor = (val, dt) => (1 - Math.pow(1 - val, dt));
+
 const makeSvg = () => {
-  const group = makeHull([[-1, -1, 0], [1, -1, 0], [-1, 1, 0], [1, 1, 0]]);
+  const group = makeHull([[-1, -1.25, 0], [1, -1.25, 0], [-1, 1.25, 0], [1, 1.25, 0]]);
   const transform = Mat4.create();
   const svg = makeTransform(group, transform);
   return [svg, transform];
@@ -17,10 +19,13 @@ const make = (initialPosition) => {
     position: initialPosition,
     velocity: Vec2.create(),
     rotation: 0,
+    spin: 0,
   };
   
   const update = (state, dt, input) => {
-    state.rotation += 5 * input.steering * dt;
+    const spinFactor = Math.abs(input.steering) > 0.1 ? 0.5 : 0.99;
+    state.spin = lerp(state.spin, 10 * input.steering, getLerpFactor(spinFactor, dt));
+    state.rotation += state.spin * dt;
     const accel = Vec2.rotate([], [0, input.acceleration], state.rotation);
     Vec2.scaleAndAdd(state.velocity, state.velocity, accel, 10*dt);
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
@@ -30,7 +35,8 @@ const make = (initialPosition) => {
     const position = Vec2.lerp([], state.position, nextState.position, factor);
     const rotation = lerp(state.rotation, nextState.rotation, factor);
     Mat4.fromZRotation(transform, rotation);
-    Mat4.translate(transform, transform, [...position, 0]);
+    Mat4.fromTranslation(transform, [...position, 0]);
+    Mat4.rotateZ(transform, transform, rotation);
   };
   
   return [svg, initial, update, interpolate];
