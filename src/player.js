@@ -6,7 +6,7 @@ import { makeHull, makeTransform } from 'mint-turn';
 const getLerpFactor = (val, dt) => (1 - Math.pow(1 - val, dt));
 
 const makeSvg = () => {
-  const group = makeHull([[-1, -1.25, 0], [1, -1.25, 0], [-1, 1.25, 0], [1, 1.25, 0]]);
+  const group = makeHull([[-1, 0, 0], [1, 0, 0], [-1, 2.5, 0], [1, 2.5, 0]]);
   const transform = Mat4.create();
   const svg = makeTransform(group, transform);
   return [svg, transform];
@@ -34,6 +34,8 @@ const make = (initialPosition) => {
     const accel = Vec2.rotate([], [0, input.acceleration], state.rotation);
     Vec2.scaleAndAdd(state.velocity, state.velocity, accel, 10*dt);
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
+    
+    Vec2.scale(state.velocity, state.velocity, 1-getLerpFactor(0.2, dt));
   };
   
   const interpolate = (state, nextState, factor) => {
