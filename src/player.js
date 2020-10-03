@@ -3,7 +3,7 @@ import Mat4 from 'gl-mat4';
 import { makeHull, makeTransform } from 'mint-turn';
 
 const makeSvg = () => {
-  const group = makeHull([[-1, 0, -1], [1, 0, -1], [-1, 0, 1], [1, 0, 1]]);
+  const group = makeHull([[-1, -1, 0], [1, -1, 0], [-1, 1, 0], [1, 1, 0]]);
   const transform = Mat4.create();
   const svg = makeTransform(group, transform);
   return [svg, transform];
@@ -24,7 +24,7 @@ const make = (initialPosition) => {
   
   const interpolate = (state, nextState, factor) => {
     const position = Vec2.lerp([], state.position, nextState.position, factor);
-    Mat4.fromTranslation(transform, [position[0], 0, position[1]]);
+    Mat4.fromTranslation(transform, [...position, 0]);
   };
   
   return [svg, initial, update, interpolate];
