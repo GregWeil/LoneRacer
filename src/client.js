@@ -1,3 +1,4 @@
+import produce from 'immer';
 import Vec3 from 'gl-vec3';
 import {
   makeCurve,
@@ -9,6 +10,7 @@ import {
 } from 'mint-turn';
 
 import makePlayer from './player';
+import getInput from './input';
 
 const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([0, 0]);
 
@@ -21,14 +23,29 @@ camera.lookAt([0, 0, 0]);
 
 const state = { player: playerInitialState };
 const nextState = state;
-const accumulator = 0;
-let lastTime = null;
+let lastUpdate = null;
 
-const cycle = (currentTime) => {
-  if (!lastTime) lastTime = currentTime;
-  accumulator += 
+const update = (state, dt) => {
+  const input = getInput();
+  playerUpdate(state.player, dt, input);
 };
 
-updateSvg();
+const cycle = (currentTime) => {
+  if (!lastUpdate) lastUpdate = currentTime;
+  const dt = 1000/60;
+  
+  while (lastUpdate+dt < currentTime) {
+    state = nextState;
+    nextState = produce(state, (draft) => update(draft, dt/1000));
+    lastUpdate += dt;
+  }
+  
+  const interpolate = (currentTime - lastUpdate) / dt;
+  playerInterpolate(state.player, nextState.player, interpolate);
+  updateSvg();
+  
+  window.requestAnimationFrame(cycle);
+};
+window.requestAnimationFrame(cycle);
 
 console.log('beep boop!');
