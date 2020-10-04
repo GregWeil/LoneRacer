@@ -28,6 +28,8 @@ const make = () => {
     camera: cameraInitialState,
     checkpoint: 0,
     lap: 1,
+    history: [],
+    time: 0,
   };
   
   const update = (state, dt) => {
@@ -36,6 +38,9 @@ const make = () => {
     cameraUpdate(state.camera, dt, state.player.position);
     ghostUpdate(state.ghost, dt);
     
+    state.history.push([state.time, ...state.player.position, state.player.rotation]);
+    state.time += dt;
+    
     const lastCheckpoint = state.checkpoint;
     if (testCheckpoint(state.player.position, state.checkpoint + 1)) {
       state.checkpoint += 1;
@@ -43,6 +48,9 @@ const make = () => {
       state.checkpoint -= 1;
     }
     if (state.checkpoint/mapCheckpoints.length >= state.lap) {
+      state.ghost.history = state.history;
+      state.ghost.index = 0;
+      state.ghost.time = 0;
       state.lap += 1;
     }
   };

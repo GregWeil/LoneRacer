@@ -1,7 +1,7 @@
 import Vec2 from 'gl-vec2';
 import Mat4 from 'gl-mat4';
 
-import { lerp } from './lerp';
+import { lerp, unlerp } from './lerp';
 import makeSvg from './car';
 
 const make = () => {
@@ -11,7 +11,7 @@ const make = () => {
   const initial = {
     position: Vec2.create(),
     rotation: 0,
-    history: [[0,0,0,0],[1,1,1,1]],
+    history: [],
     time: 0,
     index: 0,
   };
@@ -20,15 +20,22 @@ const make = () => {
     state.time += dt;
     while (state.index+1 < state.history.length) {
       const [time] = state.history[state.index+1];
-      if (time < state.time)
+      if (time > state.time) break;
+      state.index += 1;
     }
-    
     if (state.index+1 < state.history.length) {
-      
-    } else {
+      const [at, ax, ay, ar] = state.history[state.index];
+      const [bt, bx, by, br] = state.history[state.index+1];
+      const factor = unlerp(at, bt, state.time);
+      state.position = [lerp(ax, bx, factor), lerp(ay, by, factor)];
+      state.rotation = lerp(ar, br, factor);
+    } else if (state.history.length) {
       const [, x, y, r] = state.history[state.index];
       state.position = [x, y];
       state.rotation = r;
+    } else {
+      state.position = [NaN, NaN];
+      state.rotation = NaN;
     }
   };
   
