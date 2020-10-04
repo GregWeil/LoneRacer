@@ -12,13 +12,15 @@ const makeWall = (center, bounds) => {
   hull[0].setAttribute('fill', randomColor({ luminosity: 'dark' }));
   const top = makeCurve([[xm,ym,height], [xp,ym,height], [xp,yp,height], [xm,yp,height]], true, 0.2);
   top[0].classList.add('shine');
-  const start = makeLine()
   const group = makeGroup([...center, 0], [hull, top]);
   const lines = [[[xm,ym],[xp,ym]], [[xm,ym],[xm,yp]], [[xp,yp],[xp,ym]], [[xp,yp],[xm,yp]]];
   return [group, lines];
 };
 
 const make = () => {
+  const startLine = [[0, -7, 0], [0, -25, 0]];
+  const start = makeLine(...startLine);
+  start[0].classList.add('start');
   const walls = [
     makeWall([50,0],[5,25]),
     makeWall([-50,0],[5,25]),
@@ -30,9 +32,9 @@ const make = () => {
     makeWall([-50,-30],[5,5]),
     makeWall([0,-5],[20,2]),
   ];
-  const svgs = walls.map(([svg]) => svg);
+  const svgs = [start, ...walls.map(([svg]) => svg)];
   const lines = walls.map(([, l]) => l).flat();
-  return [svgs, lines];
+  return [svgs, lines, [startLine]];
 };
 
 export default make;
