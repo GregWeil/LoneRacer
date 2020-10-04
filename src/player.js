@@ -44,7 +44,7 @@ const make = (initialPosition) => {
       const alignedSpeed = Math.max(Vec2.rotate([], state.velocity, -state.rotation)[1], -5);
       const alignedVelocity = Vec2.rotate([], [0, alignedSpeed], state.rotation);
       const skidding = Vec2.distance(alignedVelocity, state.velocity) / Vec2.length(state.velocity);
-      const traction = getLerpFactor(lerp(0.2, 0.01, skidding), dt*30);
+      const traction = getLerpFactor(lerp(0.2, 0.02, skidding), dt*30);
       Vec2.lerp(state.velocity, state.velocity, alignedVelocity, traction);
     }
     
