@@ -30,12 +30,12 @@ const make = (initialPosition) => {
     if (Vec2.squaredLength(state.velocity) > 0) {
       const alignedSpeed = Vec2.rotate([], state.velocity, -state.rotation)[1];
       const alignedVelocity = Vec2.rotate([], [0, Math.max(alignedSpeed, 0)], state.rotation);
-      const offset = Math.acos(Vec2.dot([0, 1], state.velocity) / Vec2.length(state.velocity)) - state.rotation;
-      const traction = getLerpFactor(lerp(0.01, 0.5, Math.sin(offset)/2+0.5), dt*30);
+      const skidding = Vec2.distance(alignedVelocity, state.velocity) / Vec2.length(state.velocity);
+      const traction = getLerpFactor(lerp(0.25, 0, skidding), dt*30);
       Vec2.lerp(state.velocity, state.velocity, alignedVelocity, traction);
     }
     
-    const accel = Vec2.rotate([], [0, input.acceleration], state.rotation);
+    const accel = Vec2.rotate([], [0, 5*input.acceleration], state.rotation);
     Vec2.scaleAndAdd(state.velocity, state.velocity, accel, 10*dt);
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
     
