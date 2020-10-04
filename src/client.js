@@ -30,7 +30,7 @@ const cycle = (currentTime) => {
   if (state.lap > 1) {
     lap.textContent = `Lap ${state.lap - 1}`;
   } else if (state.lap === 1) {
-    lap.textContent = 'Complete a lap to begin';
+    lap.textContent = 'Complete a lap to qualify';
   }
   if (state.gameOver) gameover.style.display = '';
   

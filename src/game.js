@@ -68,6 +68,7 @@ const make = () => {
         state.lapTime = state.time;
       }
     }
+    state.player.boost = state.lap;
   };
   
   const render = (state, nextState, interpolate) => {
