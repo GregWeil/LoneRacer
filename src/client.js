@@ -4,24 +4,15 @@ import { makeScene } from 'mint-turn';
 
 import makePlayer from './player';
 import getInput from './input';
+import makeGame from './game';
 
-const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([0, 0]);
-
-const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg]);
+const [svg, initialState, update, render] = makeGame();
 svg.setAttribute('id', 'main');
 document.body.appendChild(svg);
 
-Vec3.copy(camera.position, [0, 0, 100]);
-camera.lookAt([0, 0, 0]);
-
-let state = { player: playerInitialState };
+let state = initialState;
 let nextState = state;
 let lastUpdate = null;
-
-const update = (state, dt) => {
-  const input = getInput();
-  playerUpdate(state.player, dt, input);
-};
 
 const cycle = (currentTime) => {
   if (!lastUpdate) lastUpdate = currentTime;
@@ -33,9 +24,7 @@ const cycle = (currentTime) => {
     lastUpdate += dt;
   }
   
-  const interpolate = (currentTime - lastUpdate) / dt;
-  playerInterpolate(state.player, nextState.player, interpolate);
-  updateSvg();
+  render(state, nextState, (currentTime - lastUpdate) / dt);
   
   window.requestAnimationFrame(cycle);
 };
