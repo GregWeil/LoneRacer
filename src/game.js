@@ -39,7 +39,11 @@ const make = () => {
     cameraUpdate(state.camera, dt, state.player.position);
     ghostUpdate(state.ghost, dt);
     
-    state.history.push([state.time, ...state.player.position, state.player.rotation]);
+    const historyState = [state.time, ...state.player.position, state.player.rotation]
+    state.history.push(historyState);
+    if (state.ghost.history.length && state.time-state.lapTime < 1) {
+      state.ghost.history.push(historyState);
+    }
     state.time += dt;
     
     const lastCheckpoint = state.checkpoint;
@@ -53,6 +57,7 @@ const make = () => {
         state.ghost.history = state.history;
         state.ghost.index = 0;
         state.ghost.time = state.lapTime;
+        state.ghost.endTime = state.time;
       }
       state.history = state.history.slice(-1);
       console.log(state.history.length);

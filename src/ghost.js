@@ -11,13 +11,15 @@ const make = () => {
   const initial = {
     position: Vec2.create(),
     rotation: 0,
+    endTime: 0,
     history: [],
     time: 0,
     index: 0,
   };
   
   const update = (state, dt) => {
-    state.time += 0.8 * dt;
+    const decay = Math.min(Math.max(1 - (state.time - state.endTime) / 1, 0), 1);
+    state.time += 0.8 * decay * dt;
     while (state.index+1 < state.history.length) {
       const [time] = state.history[state.index+1];
       if (time > state.time) break;
