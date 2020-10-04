@@ -23,11 +23,11 @@ const collide = (state, lines) => {
     for (const [lineStart, lineEnd] of lines) {
       const collision = checkIntersection(...lineStart, ...lineEnd, ...state.position, ...ray);
       if (collision.type === 'intersecting') {
-        return true;
+        return [collision.point.x, collision.point.y];
       }
     }
   }
-  return false;
+  return null;
 };
 
 const make = (initialPosition) => {
@@ -59,10 +59,13 @@ const make = (initialPosition) => {
     
     const positionLast = Vec2.clone(state.position);
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
-    if (collide(state, lines)) {
-      console.log('collide');
-      state.position = positionLast;
-      Vec2.scale(state.velocity, state.velocity, -0.5);
+    const hit = collide(state, lines);
+    if (hit) {
+      Vec2.copy(state.position, positionLast);
+      Vec2.scale(state.velocity, state.velocity, -0.2);
+      Vec2.subtract(hit, state.position, hit);
+      Vec2.normalize(hit, hit);
+      Vec2.scaleAndAdd(state.velocity, state.velocity, hit, 10);
     }
   };
   
