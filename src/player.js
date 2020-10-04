@@ -1,7 +1,7 @@
 import Vec2 from 'gl-vec2';
 import Mat4 from 'gl-mat4';
 import randomColor from 'randomcolor';
-import { checkIntersection } from 'line-intersect';
+import lineCircle from 'line-circle-collision';
 import { makeHull, makeTransform } from 'mint-turn';
 import { lerp, getLerpFactor } from './lerp';
 
@@ -14,17 +14,10 @@ const makeSvg = () => {
 };
 
 const collide = (state, lines) => {
-  const rays = [[0,1.25],[0,-1.25],[1, 1],[-1, 1],[1, -1],[-1, -1]].map(point => {
-    Vec2.rotate(point, point, state.rotation);
-    Vec2.add(point, point, state.position);
-    return point;
-  });
-  for (const ray of rays) {
-    for (const [lineStart, lineEnd] of lines) {
-      const collision = checkIntersection(...lineStart, ...lineEnd, ...state.position, ...ray);
-      if (collision.type === 'intersecting') {
-        return [collision.point.x, collision.point.y];
-      }
+  let collision = Vec2.create();
+  for (const [a, b] of lines) {
+    if (lineCircle(a, b, state.position, 1, collision)) {
+      return collision;
     }
   }
   return null;
