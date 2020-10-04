@@ -15,8 +15,7 @@ const make = () => {
   const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([-150, -15], Math.PI/2);
   const [ghostSvg, ghostInitialState, ghostUpdate, ghostInterpolate] = makeGhost();
   const [particleSvgs, particleInitialState, particleUpdate, particleInterpolate, spawnParticle] = makeParticleSystem();
-  const svgs = [];
-  const [svg, camera, updateSvg] = makeScene(1920, 1080, svgs);
+  const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ghostSvg, ...particleSvgs, ...mapSvgs]);
   const [cameraInitialState, cameraUpdate, cameraInterpolate] = makeCamera(camera, playerInitialState.position);
   
   const testCheckpoint = (position, index) => {
@@ -81,9 +80,6 @@ const make = () => {
     playerInterpolate(state.player, nextState.player, interpolate);
     ghostInterpolate(state.ghost, nextState.ghost, interpolate);
     particleInterpolate(state.particle, nextState.particle, interpolate);
-    svgs.length = 0;
-    svgs.push(playerSvg, ghostSvg, ...particleSvgs, ...mapSvgs);
-    console.log(svgs.length);
     updateSvg();
   };
   
