@@ -14,25 +14,20 @@ const makeSvg = () => {
 };
 
 const collide = (state, lines) => {
-  const rays = [[[1, 1],[0,1],[-1, 1]], [[1, -1],[0,-1],[-1, -1]]].map(ray => ray.map(point => {
+  const rays = [[0,1.25],[0,-1.25],[1, 1],[-1, 1],[1, -1],[-1, -1]].map(point => {
     Vec2.rotate(point, point, state.rotation);
     Vec2.add(point, point, state.position);
     return point;
-  }));
-  for (const [rayStart, rayCenter, rayEnd] of rays) {
-    const rayLength = Vec2.distance(rayStart, rayEnd) / 2;
+  });
+  for (const ray of rays) {
     for (const [lineStart, lineEnd] of lines) {
-      const collision = checkIntersection(...rayStart, ...rayEnd, ...lineStart, ...lineEnd);
+      const collision = checkIntersection(...lineStart, ...lineEnd, ...state.position, ...ray);
       if (collision.type === 'intersecting') {
-        const point = [collision.point.x, collision.point.y];
-        Vec2.subtract(point, rayCenter, point);
-        const length = Vec2.length(point);
-        if (length < rayLength) {
-          Vec2.scaleAndAdd(state.position, state.position, point, (rayLength-length)/length);
-        }
+        return true;
       }
     }
   }
+  return false;
 };
 
 const make = (initialPosition) => {
@@ -62,8 +57,11 @@ const make = (initialPosition) => {
     Vec2.scaleAndAdd(state.velocity, state.velocity, accel, 25 * dt);
     Vec2.scale(state.velocity, state.velocity, 1-getLerpFactor(0.3, dt));
     
+    const positionLast = Vec2.clone(state.position);
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
-    collide(state, lines);
+    if (collide(state, lines)) {
+      state.position = positionLast;
+    }
   };
   
   const interpolate = (state, nextState, factor) => {
