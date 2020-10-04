@@ -1,7 +1,7 @@
 import Vec2 from 'gl-vec2';
 import Mat4 from 'gl-mat4';
 import randomColor from 'randomcolor';
-import collide from 'line-circle-collision';
+import { checkIntersection } from 'line-intersect';
 import { makeHull, makeTransform } from 'mint-turn';
 import { lerp, getLerpFactor } from './lerp';
 
@@ -11,6 +11,10 @@ const makeSvg = () => {
   const transform = Mat4.create();
   const svg = makeTransform(hull, transform);
   return [svg, transform];
+};
+
+const collide = (state, lines) => {
+  
 };
 
 const make = (initialPosition) => {
@@ -41,22 +45,6 @@ const make = (initialPosition) => {
     Vec2.scale(state.velocity, state.velocity, 1-getLerpFactor(0.3, dt));
     
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
-    
-    const radius = 1.25;
-    const push = Vec2.create();
-    let pushCount = 0;
-    const nearest = Vec2.create();
-    for (const [a, b] of lines) {
-      if (collide(a, b, state.position, radius, nearest)) {
-        const offset = Vec2.subtract([], state.position, nearest);
-        const length = Vec2.length(offset);
-        Vec2.scaleAndAdd(push, push, offset, (radius-length)/length);
-        pushCount += 1;
-      }
-    }
-    if (pushCount > 0) {
-      Vec2.scaleAndAdd(state.position, state.position, push, 1 / pushCount);
-    }
   };
   
   const interpolate = (state, nextState, factor) => {

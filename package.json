@@ -18,7 +18,7 @@
     "mint-turn": "git+https://api.glitch.com/git/mint-turn/#d349f7862e24925bc3c2d2a42c58e7b239eba10e",
     "parcel-bundler": "^1.12.4",
     "randomcolor": "^0.6.2",
-    "line-circle-collision": "^1.1.3"
+    "line-intersect": "^2.2.3"
   },
   "engines": {
     "node": "12"
