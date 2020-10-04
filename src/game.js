@@ -8,7 +8,7 @@ import makeMap from './map';
 
 const make = () => {
   const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([0, 0]);
-  const mapSvgs = makeMap();
+  const [mapSvgs, mapLines] = makeMap();
   const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ...mapSvgs]);
   
   const initial = {
@@ -18,7 +18,7 @@ const make = () => {
   
   const update = (state, dt) => {
     const input = getInput();
-    playerUpdate(state.player, dt, input);
+    playerUpdate(state.player, dt, input, mapLines);
     Vec2.lerp(state.camera, state.camera, state.player.position, getLerpFactor(0.1, dt*30));
   };
   

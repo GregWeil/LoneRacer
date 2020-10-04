@@ -1,6 +1,7 @@
 import Vec2 from 'gl-vec2';
 import Mat4 from 'gl-mat4';
 import randomColor from 'randomcolor';
+import collide from 'line-circle-collision';
 import { makeHull, makeTransform } from 'mint-turn';
 import { lerp, getLerpFactor } from './lerp';
 
@@ -22,7 +23,7 @@ const make = (initialPosition) => {
     spin: 0,
   };
   
-  const update = (state, dt, input) => {
+  const update = (state, dt, input, lines) => {
     const spinFactor = Math.abs(input.steering) > 0.1 ? 0.4 : 0.99;
     state.spin = lerp(state.spin, 10 * input.steering, getLerpFactor(spinFactor, dt));
     state.rotation += state.spin * dt;
@@ -37,9 +38,16 @@ const make = (initialPosition) => {
     
     const accel = Vec2.rotate([], [0, input.acceleration], state.rotation);
     Vec2.scaleAndAdd(state.velocity, state.velocity, accel, 25 * dt);
+    Vec2.scale(state.velocity, state.velocity, 1-getLerpFactor(0.3, dt));
+    
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
     
-    Vec2.scale(state.velocity, state.velocity, 1-getLerpFactor(0.3, dt));
+      console.log(lines);
+    for (const [a, b] in lines) {
+      if (collide(a, b, state.position, 2.5)) {
+        console.log('beep');
+      }
+    }
   };
   
   const interpolate = (state, nextState, factor) => {
