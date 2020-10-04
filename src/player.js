@@ -14,27 +14,21 @@ const makeSvg = () => {
 };
 
 const collide = (state, lines) => {
-  const transform = (point) => {
+  const rays = [[[0, 1.25],[0, -1.25]], [[1, 1],[-1, 1]], [[1, -1],[-1, -1]]].map(ray => ray.map(point => {
     Vec2.rotate(point, point, state.rotation);
     Vec2.add(point, point, state.position);
     return point;
-  };
-  const rays = [[[0, 1.25],[0, -1.25]], [[1, 0.5],[-1, 0.5]], [[1, -0.5],[-1, -0.5]]];
+  }));
   for (const [lineStart, lineEnd] of lines) {
-    for (const [edgaA, edgeB] of rays)
-    const collision = checkIntersection(...front, ...back, ...a, ...b);
-    if (collision.type === 'intersecting') {
-      const point = [collision.point.x, collision.point.y];
-      Vec2.subtract(point, state.position, point);
-      const length = Vec2.length(point);
-      Vec2.scaleAndAdd(state.position, state.position, point, (1.25-length)/length);
-    }
-    const collision2 = checkIntersection(...left, ...right, ...a, ...b);
-    if (collision2.type === 'intersecting') {
-      const point = [collision2.point.x, collision2.point.y];
-      Vec2.subtract(point, state.position, point);
-      const length = Vec2.length(point);
-      Vec2.scaleAndAdd(state.position, state.position, point, (1-length)/length);
+    for (const [rayStart, rayEnd] of rays) {
+      const collision = checkIntersection(...rayStart, ...rayEnd, ...lineStart, ...lineEnd);
+      if (collision.type === 'intersecting') {
+        const rayLength = Vec2.distance(rayStart, rayEnd) / 2;
+        const point = [collision.point.x, collision.point.y];
+        Vec2.subtract(point, state.position, point);
+        const length = Vec2.length(point);
+        Vec2.scaleAndAdd(state.position, state.position, point, (rayLength-length)/length);
+      }
     }
   }
 };
