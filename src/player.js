@@ -60,7 +60,9 @@ const make = (initialPosition) => {
     const positionLast = Vec2.clone(state.position);
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
     if (collide(state, lines)) {
+      console.log('collide');
       state.position = positionLast;
+      Vec2.scale(state.velocity, state.velocity, -0.5);
     }
   };
   
