@@ -14,20 +14,22 @@ const makeSvg = () => {
 };
 
 const collide = (state, lines) => {
-  const rays = [[[0, 1.25],[0, -1.25]], [[1, 1],[-1, 1]], [[1, -1],[-1, -1]]].map(ray => ray.map(point => {
+  const rays = [[[1, 1],[0,1],[-1, 1]], [[1, -1],[0,-1],[-1, -1]]].map(ray => ray.map(point => {
     Vec2.rotate(point, point, state.rotation);
     Vec2.add(point, point, state.position);
     return point;
   }));
-  for (const [lineStart, lineEnd] of lines) {
-    for (const [rayStart, rayEnd] of rays) {
+  for (const [rayStart, rayCenter, rayEnd] of rays) {
+    const rayLength = Vec2.distance(rayStart, rayEnd) / 2;
+    for (const [lineStart, lineEnd] of lines) {
       const collision = checkIntersection(...rayStart, ...rayEnd, ...lineStart, ...lineEnd);
       if (collision.type === 'intersecting') {
-        const rayLength = Vec2.distance(rayStart, rayEnd) / 2;
         const point = [collision.point.x, collision.point.y];
-        Vec2.subtract(point, state.position, point);
+        Vec2.subtract(point, rayCenter, point);
         const length = Vec2.length(point);
-        Vec2.scaleAndAdd(state.position, state.position, point, (rayLength-length)/length);
+        if (length < rayLength) {
+          Vec2.scaleAndAdd(state.position, state.position, point, (rayLength-length)/length);
+        }
       }
     }
   }
