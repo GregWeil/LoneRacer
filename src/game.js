@@ -55,6 +55,7 @@ const make = () => {
         state.ghost.time = state.lapTime;
       }
       state.history = state.history.slice(0, -1);
+      
       state.lap += 1;
       state.lapTime = state.time;
     }
