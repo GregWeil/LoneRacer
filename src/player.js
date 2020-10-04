@@ -55,7 +55,7 @@ const make = (initialPosition, initialRotation) => {
     const hit = collide(state, lines);
     if (hit) {
       state.stall = Math.max(state.stall, 0);
-      state.stall += Vec2.squaredLength(state.velocity) / 1500;
+      state.stall += Vec2.squaredLength(state.velocity) / 5000;
       Vec2.copy(state.position, positionLast);
       Vec2.scale(state.velocity, state.velocity, -0.2);
       Vec2.subtract(hit, state.position, hit);
