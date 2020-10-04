@@ -8,8 +8,8 @@ const parse = (data, origin) => {
     for (let x = 0; x < data[y].length; ++x) {
       const char = data[y][x];
       if (char === '.' || char === ' ') continue;
-      const min = Vec2.add([], origin, [x, y]);
-      const max = Vec2.add([], origin, [x+1, y+1]);
+      const min = [x, y];
+      const max = [x+1, y+1];
       if (!blocks[char]) {
         blocks[char] = { char, min, max };
       } else {
@@ -22,9 +22,10 @@ const parse = (data, origin) => {
   return Object.values(blocks).map(({ char, min, max }) => {
     console.log(char, min, max);
     const center = Vec2.add([], min, max);
-    Vec2.scale(center, center, 0.5);
+    Vec2.scaleAndAdd(center, [0, 0], center, -0.5);
     const bounds = Vec2.subtract([], max, min);
-    Vec2.scale(bounds, bounds, 0.5);
+    Vec2.scale(bounds, bounds, 2);
+    Vec2.scaleAndAdd(center, origin, center, 4);
     return makeWall(center, bounds);
   });
 };
