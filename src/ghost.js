@@ -17,7 +17,7 @@ const make = () => {
   };
   
   const update = (state, dt) => {
-    state.time += dt;
+    state.time += 0.8 * dt;
     while (state.index+1 < state.history.length) {
       const [time] = state.history[state.index+1];
       if (time > state.time) break;

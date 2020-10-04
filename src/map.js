@@ -19,7 +19,7 @@ const makeWall = (center, bounds) => {
 
 const make = () => {
   const checkpoints = [[[0,-7,0],[0,-25,0]], [[-20,-7,0],[-20,-25,0]], [[20,-7,0],[20,-25,0]]];
-  const checkpointSvgs = checkpoints.map(checkpoint => makeLine(...checkpoint));
+  const checkpointSvgs = [checkpoints[0]].map(checkpoint => makeLine(...checkpoint));
   checkpointSvgs.forEach(([svg], index) => svg.classList.add('checkpoint'));
   checkpointSvgs[0][0].classList.add('start');
   const walls = [

@@ -26,7 +26,7 @@ const cycle = (currentTime) => {
   }
   
   render(state, nextState, (currentTime - lastUpdate) / dt);
-  lap.textContent = `Lap ${state.lap}`;
+  lap.textContent = state.lap > 0 ? `Lap ${state.lap}` : 'Use Arrorws or WASD to drive';
   
   window.requestAnimationFrame(cycle);
 };

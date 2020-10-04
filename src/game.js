@@ -11,7 +11,7 @@ import makeGhost from './ghost';
 
 const make = () => {
   const [mapSvgs, mapLines, mapCheckpoints] = makeMap();
-  const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([0, -15], Math.PI/2);
+  const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([2, -15], Math.PI/2);
   const [ghostSvg, ghostInitialState, ghostUpdate, ghostInterpolate] = makeGhost();
   const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ghostSvg, ...mapSvgs]);
   const [cameraInitialState, cameraUpdate, cameraInterpolate] = makeCamera(camera, playerInitialState.position);
@@ -26,8 +26,9 @@ const make = () => {
     player: playerInitialState,
     ghost: ghostInitialState,
     camera: cameraInitialState,
-    checkpoint: 0,
-    lap: 1,
+    checkpoint: -1,
+    lap: 0,
+    lapTime: 0,
     history: [],
     time: 0,
   };
@@ -48,10 +49,14 @@ const make = () => {
       state.checkpoint -= 1;
     }
     if (state.checkpoint/mapCheckpoints.length >= state.lap) {
-      state.ghost.history = state.history;
-      state.ghost.index = 0;
-      state.ghost.time = 0;
+      if (state.lap > 0) {
+        state.ghost.history = state.history;
+        state.ghost.index = 0;
+        state.ghost.time = state.lapTime;
+      }
+      state.history = state.history.slice(0, -1);
       state.lap += 1;
+      state.lapTime = state.time;
     }
   };
   
