@@ -22,6 +22,7 @@ const make = () => {
   
   const initial = {
     player: playerInitialState,
+    ghost: null,
     camera: cameraInitialState,
     checkpoint: 0,
     lap: 1,

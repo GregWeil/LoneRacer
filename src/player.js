@@ -3,15 +3,9 @@ import Mat4 from 'gl-mat4';
 import randomColor from 'randomcolor';
 import lineCircle from 'line-circle-collision';
 import { makeHull, makeTransform } from 'mint-turn';
-import { lerp, getLerpFactor } from './lerp';
 
-const makeSvg = () => {
-  const hull = makeHull([[-1, -1.25, 0.2], [1, -1.25, 0.2], [-1, 1.25, 0.2], [1, 1.25, 0.2]]);
-  hull[0].setAttribute('fill', randomColor({ luminosity: 'dark' }));
-  const transform = Mat4.create();
-  const svg = makeTransform(hull, transform);
-  return [svg, transform];
-};
+import { lerp, getLerpFactor } from './lerp';
+import makeSvg from './car';
 
 const collide = (state, lines) => {
   let collision = Vec2.create();
