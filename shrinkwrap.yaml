@@ -7,6 +7,7 @@ dependencies:
   lerp: 1.0.3
   mint-turn: api.glitch.com/git/mint-turn//d349f7862e24925bc3c2d2a42c58e7b239eba10e
   parcel-bundler: 1.12.4
+  randomcolor: 0.6.2
 packages:
   /@babel/code-frame/7.10.4:
     dependencies:
@@ -4475,6 +4476,10 @@ packages:
     dev: false
     resolution:
       integrity: sha512-vYl3iOX+4CKUWuxGi9Ukhie6fsqXqS9FE2Zaic4tNFD2N2QQaXOMFbuKK4QmDHC0JO6B1Zp41J0LpT0oR68amQ==
+  /randomcolor/0.6.2:
+    dev: false
+    resolution:
+      integrity: sha512-Mn6TbyYpFgwFuQ8KJKqf3bqqY9O1y37/0jgSK/61PUxV4QfIMv0+K2ioq8DfOjkBslcjwSzRfIDEXfzA9aCx7A==
   /randomfill/1.0.4:
     dependencies:
       randombytes: 2.1.0
@@ -5554,3 +5559,4 @@ specifiers:
   lerp: ^1.0.3
   mint-turn: 'git+https://api.glitch.com/git/mint-turn/#d349f7862e24925bc3c2d2a42c58e7b239eba10e'
   parcel-bundler: ^1.12.4
+  randomcolor: ^0.6.2
