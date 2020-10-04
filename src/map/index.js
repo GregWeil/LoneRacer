@@ -1,6 +1,7 @@
 import { makeLine } from 'mint-turn';
 
 import makeWall from './wall';
+import makeBend from './bend';
 
 const make = () => {
   const checkpoints = [[[0,-7,0],[0,-25,0]], [[-20,-7,0],[-20,-25,0]], [[20,-7,0],[20,-25,0]]];
@@ -8,14 +9,8 @@ const make = () => {
   checkpointSvgs.forEach(([svg], index) => svg.classList.add('checkpoint'));
   checkpointSvgs[0][0].classList.add('start');
   const walls = [
-    makeWall([50,0],[5,25]),
-    makeWall([-50,0],[5,25]),
-    //makeWall([0,30],[45,5]),
+    ...makeBend([0, 50]),
     makeWall([0,-30],[45,5]),
-    makeWall([50,30],[5,5]),
-    makeWall([-50,30],[5,5]),
-    makeWall([50,-30],[5,5]),
-    makeWall([-50,-30],[5,5]),
     makeWall([0,-5],[20,2]),
   ];
   const svgs = [...checkpointSvgs, ...walls.map(([svg]) => svg)];

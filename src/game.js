@@ -4,7 +4,7 @@ import { makeScene } from 'mint-turn';
 
 import { getLerpFactor } from './lerp';
 import getInput from './input';
-import makeMap from './map';
+import makeMap from './map/index';
 import makePlayer from './player';
 import makeCamera from './camera';
 import makeGhost from './ghost';
