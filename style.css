@@ -15,7 +15,11 @@
   fill: hsla(0, 50%, 100%, 25%);
 }
 
-.start {
-  stroke: black;
+.checkpoint {
+  stroke: green;
   stroke-width: 5;
+}
+
+.checkpoint:not(.start) {
+  opacity: 50%;
 }
