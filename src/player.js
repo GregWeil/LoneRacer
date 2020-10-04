@@ -50,7 +50,7 @@ const make = (initialPosition) => {
       if (collide(a, b, state.position, radius, nearest)) {
         const offset = Vec2.subtract([], state.position, nearest);
         const length = Vec2.length(offset);
-        Vec2.scaleAndAdd(push, push, offset, radius/length);
+        Vec2.scaleAndAdd(push, push, offset, (radius-length)/length);
         pushCount += 1;
       }
     }

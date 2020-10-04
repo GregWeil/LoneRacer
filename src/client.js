@@ -16,7 +16,7 @@ let lastUpdate = null;
 
 const cycle = (currentTime) => {
   if (!lastUpdate) lastUpdate = currentTime;
-  const dt = 1000/120;
+  const dt = 1000/60;
   
   while (lastUpdate+dt < currentTime) {
     state = nextState;
