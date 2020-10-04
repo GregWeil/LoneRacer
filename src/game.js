@@ -39,7 +39,7 @@ const make = () => {
   
   const update = (state, dt) => {
     const input = state.gameOver ? { acceleration: 0, steering: 0 } : getInput();
-    playerUpdate(state.player, dt, input, mapLines, (position) => spawnParticle(state.particle, position));
+    playerUpdate(state.player, dt, input, mapLines, (...args) => spawnParticle(state.particle, ...args));
     ghostUpdate(state.ghost, dt);
     particleUpdate(state.particle, dt);
     cameraUpdate(state.camera, dt, state.player.position);

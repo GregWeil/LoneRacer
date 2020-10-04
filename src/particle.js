@@ -3,11 +3,11 @@ import Mat4 from 'gl-mat4';
 import { makeHull, makeTransform } from 'mint-turn';
 
 const make = () => {
-  const pool = Array(128).fill(null).map(() => {
-    const hull = makeHull([Vec3.random([], 1), Vec3.random([], 1), Vec3.random([], 1), Vec3.random([], 1)]);
-    hull[0].classList.add('dust');
-    const transform = Mat4.create;
-    const svg = makeTransform(hull, transform);
+  const pool = Array(64).fill(null).map(() => {
+    const obj = makeHull([[0,0,0], [1,1,1]], false);
+    obj[0].classList.add('dust');
+    const transform = Mat4.create();
+    const svg = makeTransform(obj, transform);
     return { svg, transform };
   });
   
@@ -16,8 +16,7 @@ const make = () => {
     particles: pool.map(() => ({ position: Vec3.create(), life: 0, })),
   };
   
-  const spawn = (state, position) => {
-    console.log(position);
+  const spawn = (state, position, velocity) => {
     state.particles[state.index] = { position, life: 1 };
     state.index = (state.index + 1) % pool.length;
   };
