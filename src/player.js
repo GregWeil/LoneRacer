@@ -14,7 +14,32 @@ const makeSvg = () => {
 };
 
 const collide = (state, lines) => {
-  
+  const radius = 1.25;
+  const transform = (point) => {
+    Vec2.rotate(point, point, state.rotation);
+    Vec2.add(point, point, state.position);
+    return point;
+  };
+  const front = transform([0, 1.25]);
+  const back = transform([0, -1.25]);
+  const left = transform([1, 0]);
+  const right = transform([-1, 0]);
+  for (const [a, b] of lines) {
+    const collision = checkIntersection(...front, ...back, ...a, ...b);
+    if (collision.type === 'intersecting') {
+      const point = [collision.point.x, collision.point.y];
+      Vec2.subtract(point, state.position, point);
+      const length = Vec2.length(point);
+      Vec2.scaleAndAdd(state.position, state.position, point, (radius-length)/length);
+    }
+    const collision2 = checkIntersection(...left, ...right, ...a, ...b);
+    if (collision2.type === 'intersecting') {
+      const point = [collision2.point.x, collision2.point.y];
+      Vec2.subtract(point, state.position, point);
+      const length = Vec2.length(point);
+      Vec2.scaleAndAdd(state.position, state.position, point, (radius-length)/length);
+    }
+  }
 };
 
 const make = (initialPosition) => {
@@ -45,6 +70,7 @@ const make = (initialPosition) => {
     Vec2.scale(state.velocity, state.velocity, 1-getLerpFactor(0.3, dt));
     
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
+    collide(state, lines);
   };
   
   const interpolate = (state, nextState, factor) => {
