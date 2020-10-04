@@ -31,15 +31,15 @@ const make = (initialPosition) => {
       const alignedSpeed = Vec2.rotate([], state.velocity, -state.rotation)[1];
       const alignedVelocity = Vec2.rotate([], [0, Math.max(alignedSpeed, 0)], state.rotation);
       const skidding = Vec2.distance(alignedVelocity, state.velocity) / Vec2.length(state.velocity);
-      const traction = getLerpFactor(lerp(0.25, 0, skidding), dt*30);
+      const traction = getLerpFactor(lerp(0.2, 0, skidding), dt*30);
       Vec2.lerp(state.velocity, state.velocity, alignedVelocity, traction);
     }
     
-    const accel = Vec2.rotate([], [0, 5*input.acceleration], state.rotation);
-    Vec2.scaleAndAdd(state.velocity, state.velocity, accel, 10*dt);
+    const accel = Vec2.rotate([], [0, input.acceleration], state.rotation);
+    Vec2.scaleAndAdd(state.velocity, state.velocity, accel, 25 * dt);
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
     
-    Vec2.scale(state.velocity, state.velocity, 1-getLerpFactor(0.2, dt));
+    Vec2.scale(state.velocity, state.velocity, 1-getLerpFactor(0.3, dt));
   };
   
   const interpolate = (state, nextState, factor) => {
