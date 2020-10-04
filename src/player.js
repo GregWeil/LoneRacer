@@ -42,13 +42,16 @@ const make = (initialPosition) => {
     
     Vec2.scaleAndAdd(state.position, state.position, state.velocity, dt);
     
+    const radius = 1.25;
     const push = Vec2.create();
-    const pushCount = 0;
+    let pushCount = 0;
     const nearest = Vec2.create();
     for (const [a, b] of lines) {
-      if (collide(a, b, state.position, 2.5, nearest)) {
-        const normal = Vec2.subtract([], state.position, nearest);
-        
+      if (collide(a, b, state.position, radius, nearest)) {
+        const offset = Vec2.subtract([], state.position, nearest);
+        const length = Vec2.length(offset);
+        Vec2.scaleAndAdd(push, push, offset, radius/length);
+        pushCount += 1;
       }
     }
     if (pushCount > 0) {
