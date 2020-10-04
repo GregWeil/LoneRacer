@@ -11,7 +11,7 @@ import makeGhost from './ghost';
 
 const make = () => {
   const [mapSvgs, mapLines, mapCheckpoints] = makeMap();
-  const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([2, -15], Math.PI/2);
+  const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([-150, -15], Math.PI/2);
   const [ghostSvg, ghostInitialState, ghostUpdate, ghostInterpolate] = makeGhost();
   const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ghostSvg, ...mapSvgs]);
   const [cameraInitialState, cameraUpdate, cameraInterpolate] = makeCamera(camera, playerInitialState.position);
