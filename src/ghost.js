@@ -11,13 +11,25 @@ const make = () => {
   const initial = {
     position: Vec2.create(),
     rotation: 0,
-    history: null,
+    history: [[0,0,0,0],[1,1,1,1]],
     time: 0,
     index: 0,
   };
   
   const update = (state, dt) => {
     state.time += dt;
+    while (state.index+1 < state.history.length) {
+      const [time] = state.history[state.index+1];
+      if (time < state.time)
+    }
+    
+    if (state.index+1 < state.history.length) {
+      
+    } else {
+      const [, x, y, r] = state.history[state.index];
+      state.position = [x, y];
+      state.rotation = r;
+    }
   };
   
   const interpolate = (state, nextState, factor) => {
@@ -26,7 +38,6 @@ const make = () => {
     Mat4.fromZRotation(transform, rotation);
     Mat4.fromTranslation(transform, [...position, 0]);
     Mat4.rotateZ(transform, transform, rotation);
-    
   };
   
   return [svg, initial, update, interpolate];

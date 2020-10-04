@@ -4,14 +4,16 @@ import { makeScene } from 'mint-turn';
 
 import { getLerpFactor } from './lerp';
 import getInput from './input';
+import makeMap from './map';
 import makePlayer from './player';
 import makeCamera from './camera';
-import makeMap from './map';
+import makeGhost from './ghost';
 
 const make = () => {
-  const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([0, -15], Math.PI/2);
   const [mapSvgs, mapLines, mapCheckpoints] = makeMap();
-  const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ...mapSvgs]);
+  const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([0, -15], Math.PI/2);
+  const [ghostSvg, ghostInitialState, ghostUpdate, ghostInterpolate] = makeGhost();
+  const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ghostSvg, ...mapSvgs]);
   const [cameraInitialState, cameraUpdate, cameraInterpolate] = makeCamera(camera, playerInitialState.position);
   
   const testCheckpoint = (position, index) => {
@@ -22,7 +24,7 @@ const make = () => {
   
   const initial = {
     player: playerInitialState,
-    ghost: null,
+    ghost: ghostInitialState,
     camera: cameraInitialState,
     checkpoint: 0,
     lap: 1,
@@ -32,6 +34,7 @@ const make = () => {
     const input = getInput();
     playerUpdate(state.player, dt, input, mapLines);
     cameraUpdate(state.camera, dt, state.player.position);
+    ghostUpdate(state.ghost, dt);
     
     const lastCheckpoint = state.checkpoint;
     if (testCheckpoint(state.player.position, state.checkpoint + 1)) {
@@ -47,6 +50,7 @@ const make = () => {
   const render = (state, nextState, interpolate) => {
     cameraInterpolate(state.camera, nextState.camera, interpolate);
     playerInterpolate(state.player, nextState.player, interpolate);
+    ghostInterpolate(state.ghost, nextState.ghost, interpolate);
     updateSvg();
   };
   
