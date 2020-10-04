@@ -18,7 +18,7 @@ const make = () => {
   };
   
   const update = (state, dt) => {
-    const decay = Math.min(Math.max(1 - (state.time - state.endTime) / 1, 0), 1);
+    const decay = 1 - Math.min(Math.max((state.time - state.endTime) / 0.5, 0), 1);
     state.time += 0.8 * decay * dt;
     while (state.index+1 < state.history.length) {
       const [time] = state.history[state.index+1];

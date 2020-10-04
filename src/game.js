@@ -60,7 +60,6 @@ const make = () => {
         state.ghost.endTime = state.time;
       }
       state.history = state.history.slice(-1);
-      console.log(state.history.length);
       state.lap += 1;
       state.lapTime = state.time;
     }
