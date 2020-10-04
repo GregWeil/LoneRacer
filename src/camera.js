@@ -13,7 +13,7 @@ const make = (camera, initialPosition) => {
   const interpolate = (state, nextState, factor) => {
     const position = Vec2.lerp([], state.position, nextState.position, factor);
     camera.up = [0, 1, 0];
-    camera.position = [...position, 100];
+    camera.position = [...position, 150];
     camera.lookAt([...position, 0]);
   };
   
