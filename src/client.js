@@ -10,6 +10,7 @@ const [svg, initialState, update, render] = makeGame();
 svg.setAttribute('id', 'main');
 document.body.prepend(svg);
 const lap = document.querySelector('#lap');
+const gameover = document.querySelector('#gameover');
 
 let state = initialState;
 let nextState = state;
@@ -26,7 +27,12 @@ const cycle = (currentTime) => {
   }
   
   render(state, nextState, (currentTime - lastUpdate) / dt);
-  lap.textContent = state.lap > 0 ? `Lap ${state.lap}` : 'Use ←↑→ or WASD to drive';
+  if (state.lap > 1) {
+    lap.textContent = `Lap ${state.lap - 1}`;
+  } else if (state.lap === 1) {
+    lap.textContent = 'Complete a lap to begin';
+  }
+  if (state.gameOver) gameover.style.display = '';
   
   window.requestAnimationFrame(cycle);
 };

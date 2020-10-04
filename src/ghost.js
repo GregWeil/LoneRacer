@@ -36,8 +36,8 @@ const make = () => {
       state.position = [x, y];
       state.rotation = r;
     } else {
-      state.position = [NaN, NaN];
-      state.rotation = NaN;
+      state.position = [-150, -15];
+      state.rotation = 0;
     }
   };
   
@@ -45,7 +45,7 @@ const make = () => {
     const position = Vec2.lerp([], state.position, nextState.position, factor);
     const rotation = lerp(state.rotation, nextState.rotation, factor);
     Mat4.fromZRotation(transform, rotation);
-    Mat4.fromTranslation(transform, [...position, 0]);
+    Mat4.fromTranslation(transform, [...position, 100]);
     Mat4.rotateZ(transform, transform, rotation);
   };
   
