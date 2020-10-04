@@ -4,6 +4,7 @@ import randomColor from 'randomcolor';
 import lineCircle from 'line-circle-collision';
 import { makeHull, makeTransform } from 'mint-turn';
 
+import makeAudio from './audio';
 import { lerp, getLerpFactor } from './lerp';
 import makeSvg from './car';
 
@@ -19,6 +20,7 @@ const collide = (state, lines) => {
 
 const make = (initialPosition, initialRotation) => {
   const [svg, transform] = makeSvg();
+  const updateAcceleratorAudio = makeAudio();
   
   const initial = {
     boost: 0,
@@ -71,6 +73,8 @@ const make = (initialPosition, initialRotation) => {
       Vec2.normalize(hit, hit);
       Vec2.scaleAndAdd(state.velocity, state.velocity, hit, 10);
     }
+    
+    updateAcceleratorAudio(input.acceleration ? 1 : 0);
   };
   
   const interpolate = (state, nextState, factor) => {
