@@ -13,7 +13,7 @@ const makeWall = (center, bounds) => {
   const top = makeCurve([[xm,ym,height], [xp,ym,height], [xp,yp,height], [xm,yp,height]], true, 0.2);
   top[0].classList.add('shine');
   const group = makeGroup([...center, 0], [hull, top]);
-  const lines = [[[xm,ym][xp,ym]], [[xm,ym],[xm,yp]], [[xp,yp],[xp,ym]], [[xp,yp],[xm,yp]]];
+  const lines = [[[xm,ym],[xp,ym]], [[xm,ym],[xm,yp]], [[xp,yp],[xp,ym]], [[xp,yp],[xm,yp]]];
   return [group, lines];
 };
 
@@ -29,10 +29,9 @@ const make = () => {
     makeWall([-50,-30],[5,5]),
     makeWall([0,-5],[20,2]),
   ];
-  return [
-    walls.map(([svg]) => svg),
-    walls.map(([, lines]) => lines).flat(),
-  ];
+  const svgs = walls.map(([svg]) => svg);
+  const lines = walls.map(([, l]) => l).flat();
+  return [svgs, lines];
 };
 
 export default make;
