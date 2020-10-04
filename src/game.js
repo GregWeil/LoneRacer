@@ -31,16 +31,17 @@ const make = () => {
     lapTime: 0,
     history: [],
     time: 0,
+    gameOver: false,
   };
   
   const update = (state, dt) => {
-    const input = getInput();
+    const input = state.gameOver ? { acceleration: 0, steering: 0 } : getInput();
     playerUpdate(state.player, dt, input, mapLines);
     cameraUpdate(state.camera, dt, state.player.position);
     ghostUpdate(state.ghost, dt);
     
     const historyState = [state.time, ...state.player.position, state.player.rotation]
-    state.history.push(historyState);
+    if (!state.gameOver) state.history.push(historyState);
     if (state.ghost.history.length && state.time-state.lapTime < 1) {
       state.ghost.history.push(historyState);
     }
@@ -53,15 +54,19 @@ const make = () => {
       state.checkpoint -= 1;
     }
     if (state.checkpoint/mapCheckpoints.length >= state.lap) {
-      if (state.lap > 0) {
-        state.ghost.history = state.history;
-        state.ghost.index = 0;
-        state.ghost.time = state.lapTime;
-        state.ghost.endTime = state.time;
+      if (state.ghost.history.length && state.ghost.time > state.ghost.endTime) {
+        state.gameOver = true;
+      } else {
+        if (state.lap > 0) {
+          state.ghost.history = state.history;
+          state.ghost.index = 0;
+          state.ghost.time = state.lapTime;
+          state.ghost.endTime = state.time;
+        }
+        state.history = state.history.slice(-1);
+        state.lap += 1;
+        state.lapTime = state.time;
       }
-      state.history = state.history.slice(-1);
-      state.lap += 1;
-      state.lapTime = state.time;
     }
   };
   
