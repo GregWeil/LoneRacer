@@ -14,15 +14,17 @@ const make = () => {
   const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ...mapSvgs]);
   const [cameraInitialState, cameraUpdate, cameraInterpolate] = makeCamera(camera, playerInitialState.position);
   
-  const getCheckpoint = (index) => {
+  const testCheckpoint = (position, index) => {
     index = (index % mapCheckpoints.length) + mapCheckpoints.length;
-    return mapCheckpoints[index % mapCheckpoints.length];
+    const checkpoint = mapCheckpoints[index % mapCheckpoints.length];
+    return collide(...checkpoint, position, 1);
   };
   
   const initial = {
     player: playerInitialState,
     camera: cameraInitialState,
     checkpoint: 0,
+    lap: 1,
   };
   
   const update = (state, dt) => {
@@ -30,11 +32,15 @@ const make = () => {
     playerUpdate(state.player, dt, input, mapLines);
     cameraUpdate(state.camera, dt, state.player.position);
     
-    if (collide(...getCheckpoint(state.checkpoint + 1), state.player.position, 1)) {
+    const lastCheckpoint = state.checkpoint;
+    if (testCheckpoint(state.player.position, state.checkpoint + 1)) {
       state.checkpoint += 1;
-    } else if ()
-    const nextCheckpoint = ;
-    const prevCheckpoint = getCheckpoint(state.checkpoint - 1);
+    } else if (testCheckpoint(state.player.position, state.checkpoint - 1)) {
+      state.checkpoint -= 1;
+    }
+    if (state.checkpoint/mapCheckpoints.length >= state.lap) {
+      state.lap += 1;
+    }
   };
   
   const render = (state, nextState, interpolate) => {

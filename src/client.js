@@ -8,7 +8,8 @@ import makeGame from './game';
 
 const [svg, initialState, update, render] = makeGame();
 svg.setAttribute('id', 'main');
-document.body.appendChild(svg);
+document.body.prepend(svg);
+const lap = document.querySelector('#lap');
 
 let state = initialState;
 let nextState = state;
@@ -25,6 +26,7 @@ const cycle = (currentTime) => {
   }
   
   render(state, nextState, (currentTime - lastUpdate) / dt);
+  lap.textContent = `Lap ${state.lap}`;
   
   window.requestAnimationFrame(cycle);
 };
