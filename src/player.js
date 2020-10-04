@@ -21,7 +21,7 @@ const make = (initialPosition, initialRotation) => {
   const [svg, transform] = makeSvg();
   
   const initial = {
-    boost: 1,
+    boost: 0,
     position: initialPosition,
     velocity: Vec2.create(),
     rotation: initialRotation,
@@ -30,8 +30,8 @@ const make = (initialPosition, initialRotation) => {
   };
   
   const update = (state, dt, input, lines) => {
-    const spinFactor = Math.abs(input.steering) > 0.1 || state.stall > 0 ? 0.5 : 0.99;
-    const spinTarget = state.stall <= 0 ? 10 * input.steering : 0;
+    const spinFactor = Math.abs(input.steering) > 0.1 || state.stall > 0 ? 0.5 : 1-(0.01/(1+state.boost/10));
+    const spinTarget = state.stall <= 0 ? 10 * (1+state.boost/10) * input.steering : 0;
     state.spin = lerp(state.spin, spinTarget, getLerpFactor(spinFactor, dt));
     state.rotation += state.spin * dt;
     

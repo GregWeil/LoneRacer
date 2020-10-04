@@ -19,7 +19,7 @@ const make = () => {
   
   const update = (state, dt) => {
     const decay = 1 - Math.min(Math.max((state.time - state.endTime) / 0.3, 0), 1);
-    state.time += 0.9 * decay * dt;
+    state.time += 0.95 * decay * dt;
     while (state.index+1 < state.history.length) {
       const [time] = state.history[state.index+1];
       if (time > state.time) break;
