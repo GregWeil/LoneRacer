@@ -1,0 +1,7 @@
+export default [
+  'aaaaaaaaaaaaaaaaaaaaaaaaa',
+  '.........................',
+  '.........................',
+  '.........................',
+  'aaaaaaaaaaaaaaaaaaaaaaaaa',
+];
