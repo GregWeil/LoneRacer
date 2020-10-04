@@ -8,12 +8,15 @@ import makeMap from './map/index';
 import makePlayer from './player';
 import makeCamera from './camera';
 import makeGhost from './ghost';
+import makeParticleSystem from './particle';
 
 const make = () => {
   const [mapSvgs, mapLines, mapCheckpoints] = makeMap();
   const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([-150, -15], Math.PI/2);
   const [ghostSvg, ghostInitialState, ghostUpdate, ghostInterpolate] = makeGhost();
-  const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ghostSvg, ...mapSvgs]);
+  const [particleSvgs, particleInitialState, particleUpdate, particleInterpolate, spawnParticle] = makeParticleSystem();
+  const svgs = [];
+  const [svg, camera, updateSvg] = makeScene(1920, 1080, svgs);
   const [cameraInitialState, cameraUpdate, cameraInterpolate] = makeCamera(camera, playerInitialState.position);
   
   const testCheckpoint = (position, index) => {
@@ -25,6 +28,7 @@ const make = () => {
   const initial = {
     player: playerInitialState,
     ghost: ghostInitialState,
+    particle: particleInitialState,
     camera: cameraInitialState,
     checkpoint: -1,
     lap: 0,
@@ -36,9 +40,10 @@ const make = () => {
   
   const update = (state, dt) => {
     const input = state.gameOver ? { acceleration: 0, steering: 0 } : getInput();
-    playerUpdate(state.player, dt, input, mapLines);
-    cameraUpdate(state.camera, dt, state.player.position);
+    playerUpdate(state.player, dt, input, mapLines, (position) => spawnParticle(state.particle, position));
     ghostUpdate(state.ghost, dt);
+    particleUpdate(state.particle, dt);
+    cameraUpdate(state.camera, dt, state.player.position);
     
     const historyState = [state.time, ...state.player.position, state.player.rotation]
     if (!state.gameOver) state.history.push(historyState);
@@ -75,6 +80,10 @@ const make = () => {
     cameraInterpolate(state.camera, nextState.camera, interpolate);
     playerInterpolate(state.player, nextState.player, interpolate);
     ghostInterpolate(state.ghost, nextState.ghost, interpolate);
+    particleInterpolate(state.particle, nextState.particle, interpolate);
+    svgs.length = 0;
+    svgs.push(playerSvg, ghostSvg, ...particleSvgs, ...mapSvgs);
+    console.log(svgs.length);
     updateSvg();
   };
   

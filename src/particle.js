@@ -8,9 +8,9 @@ const make = () => {
   const initial = [];
   
   const spawn = (state, position) => {
-    const hull = makeHull([Vec3.random(), Vec3.random(), Vec3.random(), Vec3.random()]);
+    const hull = makeHull([Vec3.random([]), Vec3.random([]), Vec3.random([]), Vec3.random([])]);
     hull[0].classList.add('dust');
-    const transform = Mat4.fromTranslation(position);
+    const transform = Mat4.fromTranslation([], position);
     const svg = makeTransform(hull, transform);
     state.push({ position, svg, transform, life: 1 });
   };
@@ -19,7 +19,7 @@ const make = () => {
     for (let i = 0; i < state.length; ++i) {
       state[i].life -= dt;
       if (state[i].life < 0) {
-        state.slice(i, 1);
+        state.splice(i, 1);
         i -= 1;
       }
     }

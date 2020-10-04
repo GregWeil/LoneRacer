@@ -29,7 +29,7 @@ const make = (initialPosition, initialRotation) => {
     stall: 0,
   };
   
-  const update = (state, dt, input, lines) => {
+  const update = (state, dt, input, lines, spawnParticle) => {
     const spinFactor = Math.abs(input.steering) > 0.1 || state.stall > 0 ? 0.5 : 1-(0.01/(1+state.boost/10));
     const spinTarget = state.stall <= 0 ? 10 * (1+state.boost/10) * input.steering : 0;
     state.spin = lerp(state.spin, spinTarget, getLerpFactor(spinFactor, dt));
@@ -39,6 +39,7 @@ const make = (initialPosition, initialRotation) => {
       const alignedSpeed = Math.max(Vec2.rotate([], state.velocity, -state.rotation)[1], -5);
       const alignedVelocity = Vec2.rotate([], [0, alignedSpeed], state.rotation);
       const skidding = Vec2.distance(alignedVelocity, state.velocity) / Vec2.length(state.velocity);
+      spawnParticle(state.position);
       const traction = getLerpFactor(lerp((1+state.boost/10)*0.2, 0.02, skidding), dt*30);
       Vec2.lerp(state.velocity, state.velocity, alignedVelocity, traction);
     }
