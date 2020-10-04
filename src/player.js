@@ -1,14 +1,16 @@
 import Vec2 from 'gl-vec2';
 import Mat4 from 'gl-mat4';
 import lerp from 'lerp';
+import randomColor from 'randomcolor';
 import { makeHull, makeTransform } from 'mint-turn';
 
 const getLerpFactor = (val, dt) => (1 - Math.pow(1 - val, dt));
 
 const makeSvg = () => {
-  const group = makeHull([[-1, 0, 0], [1, 0, 0], [-1, 2.5, 0], [1, 2.5, 0]]);
+  const hull = makeHull([[-1, -1.25, 0], [1, -1.25, 0], [-1, 1.25, 0], [1, 1.25, 0]]);
+  hull[0].setAttribute('fill', randomColor({ luminosity: 'dark' }));
   const transform = Mat4.create();
-  const svg = makeTransform(group, transform);
+  const svg = makeTransform(hull, transform);
   return [svg, transform];
 };
 

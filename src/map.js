@@ -16,7 +16,17 @@ const makePlatform = (center, bounds) => {
 };
 
 const make = () => {
-  return [makePlatform([50,20],[5,10])];
+  return [
+    makePlatform([50,0],[5,25]),
+    makePlatform([-50,0],[5,25]),
+    makePlatform([0,30],[45,5]),
+    makePlatform([0,-30],[45,5]),
+    makePlatform([50,30],[5,5]),
+    makePlatform([-50,30],[5,5]),
+    makePlatform([50,-30],[5,5]),
+    makePlatform([-50,-30],[5,5]),
+    makePlatform([0,-5],[20,2]),
+  ];
 };
 
 export default make;

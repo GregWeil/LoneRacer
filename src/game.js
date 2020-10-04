@@ -12,7 +12,9 @@ const make = () => {
   camera.position = [0, 0, 100];
   camera.lookAt([0, 0, 0]);
   
-  const initial = { player: playerInitialState };
+  const initial = {
+    player: playerInitialState,
+  };
   
   const update = (state, dt) => {
     const input = getInput();
