@@ -41,6 +41,10 @@
   fill: hsla(0, 50%, 100%, 25%);
 }
 
+.dust {
+  
+}
+
 .checkpoint {
   stroke: black;
   stroke-width: 5;
