@@ -1,5 +1,7 @@
+import Vec2 from 'gl-vec2';
 import { makeScene } from 'mint-turn';
 
+import { getLerpFactor } from './lerp';
 import getInput from './input';
 import makePlayer from './player';
 import makeMap from './map';
@@ -9,19 +11,22 @@ const make = () => {
   const mapSvgs = makeMap();
   const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ...mapSvgs]);
   
-  camera.position = [0, 0, 100];
-  camera.lookAt([0, 0, 0]);
-  
   const initial = {
     player: playerInitialState,
+    camera: playerInitialState.position,
   };
   
   const update = (state, dt) => {
     const input = getInput();
     playerUpdate(state.player, dt, input);
+    Vec2.lerp(state.camera, state.camera, state.player.position, getLerpFactor(0.1, dt*30));
   };
   
   const render = (state, nextState, interpolate) => {
+    const cameraPosition = Vec2.lerp([], state.camera, nextState.camera, interpolate);
+    camera.up = [0, 1, 0];
+    camera.position = [...cameraPosition, 100];
+    camera.lookAt([...cameraPosition, 0]);
     playerInterpolate(state.player, nextState.player, interpolate);
     updateSvg();
   };

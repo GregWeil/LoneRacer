@@ -1,10 +1,8 @@
 import Vec2 from 'gl-vec2';
 import Mat4 from 'gl-mat4';
-import lerp from 'lerp';
 import randomColor from 'randomcolor';
 import { makeHull, makeTransform } from 'mint-turn';
-
-const getLerpFactor = (val, dt) => (1 - Math.pow(1 - val, dt));
+import { lerp, getLerpFactor } from './lerp';
 
 const makeSvg = () => {
   const hull = makeHull([[-1, -1.25, 0], [1, -1.25, 0], [-1, 1.25, 0], [1, 1.25, 0]]);
