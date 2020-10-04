@@ -23,13 +23,13 @@ const collide = (state, lines) => {
   return null;
 };
 
-const make = (initialPosition) => {
+const make = (initialPosition, initialRotation) => {
   const [svg, transform] = makeSvg();
   
   const initial = {
     position: initialPosition,
     velocity: Vec2.create(),
-    rotation: 0,
+    rotation: initialRotation,
     spin: 0,
     stall: 0,
   };
