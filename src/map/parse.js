@@ -1,0 +1,29 @@
+import Vec2 from 'gl-vec2';
+import makeWall from './wall';
+
+const parse = (data, origin) => {
+  const blocks = {};
+  for (let y = 0; y < data.length; ++y) {
+    for (let x = 0; x < data[y].length; ++x) {
+      const char = data[y][x];
+      if (char == '.' || char == ' ') continue;
+      const min = Vec2.add([], origin, [x, y]);
+      const max = Vec2.add([], origin, [x+1, y+1]);
+      if (!blocks[char]) {
+        blocks[char] = { char, min, max  };
+      } else {
+        Vec2.min(blocks[char].min, blocks[char].min, min);
+        Vec2.max(blocks[char].min, blocks[char].max, max);
+      }
+    }
+  }
+  return Object.values(blocks).map(({ char, min, max }) => {
+    const center = Vec2.add([], min, max);
+    Vec2.scale(center, center, 0.5);
+    const bounds = Vec2.subtract([], max, min);
+    Vec2.scale(bounds, bounds, 0.5);
+    return makeWall(center, bounds);
+  });
+};
+
+export default parse;

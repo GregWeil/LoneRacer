@@ -1,7 +1,7 @@
-export default [
+export const narrow = [
   'aaaaaaaaaaaaaaaaaaaaaaaaa',
   '.........................',
   '.........................',
   '.........................',
-  'aaaaaaaaaaaaaaaaaaaaaaaaa',
+  'bbbbbbbbbbbbbbbbbbbbbbbbb',
 ];
