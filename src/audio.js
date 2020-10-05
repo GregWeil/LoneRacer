@@ -2,9 +2,12 @@ import { lerp } from './lerp';
 
 const make = () => {
   const context = new AudioContext();
+  const masterGain = context.createGain();
+  masterGain.connect(context.destination);
+  masterGain.gain.value = 0.1;
   
   const engineGain = context.createGain();
-  engineGain.connect(context.destination);
+  engineGain.connect(masterGain);
   engineGain.gain.value = 0;
   const engineSaw = context.createOscillator();
   engineSaw.connect(engineGain);
@@ -13,13 +16,13 @@ const make = () => {
   engineSaw.start();
   const updateEngine = (power) => {
     engineSaw.frequency.value = lerp(40, 50, Math.sqrt(power)/2);
-    const gain = 0.01 * Math.sqrt(power);
-    const delay = gain > engineGain.gain.value ? 0.05 : 0.3;
+    const gain = 0.15 * Math.sqrt(power);
+    const delay = gain > engineGain.gain.value ? 0.05 : 0.6;
     engineGain.gain.linearRampToValueAtTime(gain, context.currentTime + delay);
   };
   
   const skidGain = context.createGain();
-  skidGain.connect(context.destination);
+  skidGain.connect(masterGain);
   skidGain.gain.value = 0;
   const skidSaw = context.createOscillator();
   skidSaw.connect(skidGain);
@@ -34,7 +37,7 @@ const make = () => {
   const updateSkid = (power) => {
     skidSaw.frequency.value = lerp(60, 50, Math.sqrt(power)/20);
     skidSquare.frequency.value = lerp(75, 80, Math.sqrt(power)/30);
-    const gain = 0.02 * Math.sqrt(power);
+    const gain = 0.1 * Math.sqrt(power);
     const delay = gain > skidGain.gain.value ? 0.05 : 0.1;
     skidGain.gain.linearRampToValueAtTime(gain, context.currentTime + delay);
   };
