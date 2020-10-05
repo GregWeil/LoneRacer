@@ -14,8 +14,10 @@ const make = () => {
   const [mapSvgs, mapLines, mapCheckpoints] = makeMap();
   const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([-150, -15], Math.PI/2);
   const [ghostSvg, ghostInitialState, ghostUpdate, ghostInterpolate] = makeGhost();
+  const ghosts = Array(4).fill(null).map(() => makeGhost());
+  const ghostSvgs = ghosts.map(([ghostSvg]) => ghostSvg);
   const [particleSvgs, particleInitialState, particleUpdate, particleInterpolate, spawnParticle] = makeParticleSystem();
-  const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ghostSvg, ...particleSvgs, ...mapSvgs]);
+  const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ...ghostSvgs, ...particleSvgs, ...mapSvgs]);
   const [cameraInitialState, cameraUpdate, cameraInterpolate] = makeCamera(camera, playerInitialState.position);
   
   const testCheckpoint = (position, index) => {
@@ -26,7 +28,8 @@ const make = () => {
   
   const initial = {
     player: playerInitialState,
-    ghost: ghostInitialState,
+    ghosts: ghosts.map(([, ghostInitialState]) => ghostInitialState),
+    ghostIndex: 0,
     particle: particleInitialState,
     camera: cameraInitialState,
     checkpoint: -1,
@@ -40,14 +43,17 @@ const make = () => {
   const update = (state, dt) => {
     const input = state.gameOver ? { acceleration: 0, steering: 0 } : getInput();
     playerUpdate(state.player, dt, input, mapLines, (...args) => spawnParticle(state.particle, ...args));
-    ghostUpdate(state.ghost, dt);
+    for (let i = 0; i < ghosts.length; ++i) {
+      const [,, ghostUpdate] = ghosts[i];
+      ghostUpdate(state.ghosts[i], dt);
+    }
     particleUpdate(state.particle, dt);
     cameraUpdate(state.camera, dt, state.player.position);
     
     const historyState = [state.time, ...state.player.position, state.player.rotation]
     if (!state.gameOver) state.history.push(historyState);
-    if (state.ghost.history.length && state.time-state.lapTime < 1) {
-      state.ghost.history.push(historyState);
+    if (state.ghosts[state.ghostIndex].history.length && state.time-state.lapTime < 1) {
+      state.ghosts[state.ghostIndex].history.push(historyState);
     }
     state.time += dt;
     
@@ -58,14 +64,22 @@ const make = () => {
       state.checkpoint -= 1;
     }
     if (state.checkpoint/mapCheckpoints.length >= state.lap) {
-      if (state.ghost.history.length && state.ghost.time > state.ghost.endTime) {
-        state.gameOver = true;
-      } else {
+      for (let i = 0; i < state.ghosts.length; ++i) {
+        const ghostState = state.ghosts[i];
+        if (ghostState.history.length && state.ghost.time > state.ghost.endTime) {
+          state.gameOver = true;
+        }
+      }
+      if (!state.gameOver) {
         if (state.lap > 0) {
-          state.ghost.history = state.history;
-          state.ghost.index = 0;
-          state.ghost.time = state.lapTime;
-          state.ghost.endTime = state.time;
+          state.ghostIndex += 1;
+          state.ghosts[state.ghostIndex].history = state.history;
+          state.ghosts[state.ghostIndex].startTime = state.lapTime;
+          state.ghosts[state.ghostIndex].endTime = state.time;
+        }
+        for (let i = 0; i < state.ghosts.length; ++i) {
+          state.ghosts[i].time = state.ghosts[i].startTime;
+          state.ghosts[i].index = 0;
         }
         state.history = state.history.slice(-1);
         state.lap += 1;
@@ -78,7 +92,10 @@ const make = () => {
   const render = (state, nextState, interpolate) => {
     cameraInterpolate(state.camera, nextState.camera, interpolate);
     playerInterpolate(state.player, nextState.player, interpolate);
-    ghostInterpolate(state.ghost, nextState.ghost, interpolate);
+    for (let i = 0; i < ghosts.length; ++i) {
+      const [,,, ghostInterpolate] = ghosts[i];
+      ghostInterpolate(state.ghosts[i], nextState.ghosts[i], interpolate);
+    }
     particleInterpolate(state.particle, nextState.particle, interpolate);
     updateSvg();
   };

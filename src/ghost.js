@@ -11,8 +11,9 @@ const make = () => {
   const initial = {
     position: Vec2.create(),
     rotation: 0,
-    endTime: 0,
     history: [],
+    startTime: 0,
+    endTime: 0,
     time: 0,
     index: 0,
   };
