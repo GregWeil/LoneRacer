@@ -5,16 +5,21 @@ const make = () => {
   gainNode.connect(context.destination);
   gainNode.gain.value = 0;
   
-  const triangleNode = context.createOscillator();
-  triangleNode.connect(gainNode);
-  triangleNode.type = 'square';
-  triangleNode.frequency.value = 100;
-  triangleNode.start();
+  const skidSaw = context.createOscillator();
+  skidSaw.connect(gainNode);
+  skidSaw.type = 'sawtooth';
+  skidSaw.frequency.value = 50;
+  skidSaw.start();
+  const skidSquare = context.createOscillator();
+  skidSquare.connect(gainNode);
+  skidSquare.type = 'square';
+  skidSquare.frequency.value = 75;
+  skidSquare.start();
   
-  const updateAccelerator = (gain) => {
-    gainNode.gain.linearRampToValueAtTime(gain, context.currentTime + 0.1);
+  const updateSkid = (gain) => {
+    gainNode.gain.linearRampToValueAtTime(0.005 * gain, context.currentTime + 0.05);
   };
-  return updateAccelerator;
+  return updateSkid;
 };
 
 export default make;

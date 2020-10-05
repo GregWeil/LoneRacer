@@ -20,7 +20,7 @@ const collide = (state, lines) => {
 
 const make = (initialPosition, initialRotation) => {
   const [svg, transform] = makeSvg();
-  const updateAcceleratorAudio = makeAudio();
+  const updateSkidAudio = makeAudio();
   
   const initial = {
     boost: 0,
@@ -38,6 +38,7 @@ const make = (initialPosition, initialRotation) => {
     state.spin = lerp(state.spin, spinTarget, getLerpFactor(spinFactor, dt));
     state.rotation += state.spin * dt;
     
+    let skidAudio = 0;
     if (Vec2.squaredLength(state.velocity) > 0) {
       const alignedSpeed = Math.max(Vec2.rotate([], state.velocity, -state.rotation)[1], -5);
       const alignedVelocity = Vec2.rotate([], [0, alignedSpeed], state.rotation);
@@ -48,10 +49,12 @@ const make = (initialPosition, initialRotation) => {
           spawnParticle([...state.position, 0], [...state.velocity, 0]);
           state.particleAccumulator -= 1;
         }
+        skidAudio = Math.sqrt(skidding);
       }
       const traction = getLerpFactor(lerp((1+state.boost/10)*0.2, 0.02, skidding), dt*30);
       Vec2.lerp(state.velocity, state.velocity, alignedVelocity, traction);
     }
+    updateSkidAudio(skidAudio * Vec2.length(state.velocity));
     
     if (state.stall <= 0) {
       const accel = Vec2.rotate([], [0, input.acceleration], state.rotation);
@@ -73,8 +76,6 @@ const make = (initialPosition, initialRotation) => {
       Vec2.normalize(hit, hit);
       Vec2.scaleAndAdd(state.velocity, state.velocity, hit, 10);
     }
-    
-    updateAcceleratorAudio(input.acceleration ? 1 : 0);
   };
   
   const interpolate = (state, nextState, factor) => {
