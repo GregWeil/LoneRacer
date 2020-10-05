@@ -13,7 +13,7 @@ const make = () => {
   engineSaw.start();
   const updateEngine = (power) => {
     engineSaw.frequency.value = lerp(40, 50, Math.sqrt(power)/2);
-    const gain = 0.002 * power;
+    const gain = 0.01 * Math.sqrt(power);
     const delay = gain > engineGain.gain.value ? 0.05 : 0.3;
     engineGain.gain.linearRampToValueAtTime(gain, context.currentTime + delay);
   };
@@ -31,9 +31,12 @@ const make = () => {
   skidSquare.type = 'square';
   skidSquare.frequency.value = 80;
   skidSquare.start();
-  const updateSkid = (gain) => {
-    skidSaw.frequency.value = lerp(60, 50, Math.sqrt(gain)/20);
-    skidGain.gain.linearRampToValueAtTime(0.005 * gain, context.currentTime + 0.05);
+  const updateSkid = (power) => {
+    skidSaw.frequency.value = lerp(60, 50, Math.sqrt(power)/20);
+    skidSquare.frequency.value = lerp(75, 80, Math.sqrt(power)/30);
+    const gain = 0.02 * Math.sqrt(power);
+    const delay = gain > skidGain.gain.value ? 0.05 : 0.1;
+    skidGain.gain.linearRampToValueAtTime(gain, context.currentTime + delay);
   };
   
   return [updateEngine, updateSkid];
