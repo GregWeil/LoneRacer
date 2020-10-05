@@ -13,8 +13,7 @@ import makeParticleSystem from './particle';
 const make = () => {
   const [mapSvgs, mapLines, mapCheckpoints] = makeMap();
   const [playerSvg, playerInitialState, playerUpdate, playerInterpolate] = makePlayer([-150, -15], Math.PI/2);
-  const [ghostSvg, ghostInitialState, ghostUpdate, ghostInterpolate] = makeGhost();
-  const ghosts = Array(4).fill(null).map(() => makeGhost());
+  const ghosts = Array(8).fill(null).map(() => makeGhost());
   const ghostSvgs = ghosts.map(([ghostSvg]) => ghostSvg);
   const [particleSvgs, particleInitialState, particleUpdate, particleInterpolate, spawnParticle] = makeParticleSystem();
   const [svg, camera, updateSvg] = makeScene(1920, 1080, [playerSvg, ...ghostSvgs, ...particleSvgs, ...mapSvgs]);
@@ -66,13 +65,13 @@ const make = () => {
     if (state.checkpoint/mapCheckpoints.length >= state.lap) {
       for (let i = 0; i < state.ghosts.length; ++i) {
         const ghostState = state.ghosts[i];
-        if (ghostState.history.length && state.ghost.time > state.ghost.endTime) {
+        if (ghostState.history.length && ghostState.time > ghostState.endTime) {
           state.gameOver = true;
         }
       }
       if (!state.gameOver) {
         if (state.lap > 0) {
-          state.ghostIndex += 1;
+          state.ghostIndex = (state.ghostIndex + 1) % state.ghosts.length;
           state.ghosts[state.ghostIndex].history = state.history;
           state.ghosts[state.ghostIndex].startTime = state.lapTime;
           state.ghosts[state.ghostIndex].endTime = state.time;
