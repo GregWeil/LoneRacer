@@ -18,6 +18,7 @@ let lastUpdate = null;
 
 const cycle = (currentTime) => {
   if (!lastUpdate) lastUpdate = currentTime;
+  if (currentTime - lastUpdate > 1000) lastUpdate = currentTime;
   const dt = 1000/60;
   
   while (lastUpdate+dt < currentTime) {

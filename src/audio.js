@@ -2,9 +2,14 @@ import { lerp } from './lerp';
 
 const make = () => {
   const context = new AudioContext();
+  
   const masterGain = context.createGain();
   masterGain.connect(context.destination);
   masterGain.gain.value = 0.1;
+  document.addEventListener('visibilitychange', (event) => {
+    const visible = document.visibilityState === 'visible';
+    masterGain.gain.linearRampToValueAtTime(visible ? 0.1 : 0, context.currentTime + 0.2);
+  });
   
   const engineGain = context.createGain();
   engineGain.connect(masterGain);
