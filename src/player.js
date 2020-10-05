@@ -20,7 +20,7 @@ const collide = (state, lines) => {
 
 const make = (initialPosition, initialRotation) => {
   const [svg, transform] = makeSvg();
-  const updateSkidAudio = makeAudio();
+  const [updateEngineAudio, updateSkidAudio] = makeAudio();
   
   const initial = {
     boost: 0,
@@ -56,6 +56,7 @@ const make = (initialPosition, initialRotation) => {
     }
     updateSkidAudio(skidAudio * Vec2.length(state.velocity));
     
+    updateEngineAudio(input.acceleration ? Vec2.length(state.velocity) : 0);
     if (state.stall <= 0) {
       const accel = Vec2.rotate([], [0, input.acceleration], state.rotation);
       Vec2.scaleAndAdd(state.velocity, state.velocity, accel, 25 * dt);
