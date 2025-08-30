@@ -33,7 +33,7 @@ const make = () => {
   const interpolate = (state, nextState, factor) => {
     for (let i = 0; i < pool.length; ++i) {
       if (state.particles[i].life > 0) {
-        const position = Vec3.lerp(state.particles[i].position, nextState.particles[i].position, factor);
+        const position = Vec3.lerp(Vec3.create(), state.particles[i].position, nextState.particles[i].position, factor);
         Mat4.fromTranslation(pool[i].transform, position);
       } else {
         Mat4.fromTranslation(pool[i].transform, [NaN, NaN, NaN]);
